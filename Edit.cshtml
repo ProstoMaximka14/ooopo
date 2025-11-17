@@ -1,0 +1,106 @@
+﻿@model List<WebApplication5.Models.Category>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактирование базы данных</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .nav {
+            margin-bottom: 20px;
+        }
+
+            .nav a {
+                margin-right: 15px;
+                text-decoration: none;
+                color: blue;
+            }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        input, textarea {
+            width: 200px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Главная (Просмотр)</a>
+        <a href="/Home/Edit">Редактирование</a>
+    </div>
+
+    <h1>Редактирование категорий</h1>
+
+    <h2>Добавить новую запись</h2>
+    <form method="post" action="/Home/Create">
+        <div class="form-group">
+            <input type="text" name="CategoryName" placeholder="Категория" required>
+        </div>
+        <div class="form-group">
+            <input type="text" name="SubcategoryName" placeholder="Подкатегория">
+        </div>
+        <div class="form-group">
+            <textarea name="Description" placeholder="Описание"></textarea>
+        </div>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Существующие записи</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Категория</th>
+                <th>Подкатегория</th>
+                <th>Описание</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <form method="post" action="/Home/Edit">
+                    <td>@item.Id <input type="hidden" name="Id" value="@item.Id"></td>
+                    <td><input type="text" name="CategoryName" value="@item.CategoryName" required></td>
+                    <td><input type="text" name="SubcategoryName" value="@item.SubcategoryName"></td>
+                    <td><textarea name="Description">@item.Description</textarea></td>
+                    <td>
+                        <button type="submit">Сохранить</button>
+                        <button type="submit" formaction="/Home/Delete">Удалить</button>
+                    </td>
+                    </form>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

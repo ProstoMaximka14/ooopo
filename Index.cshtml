@@ -1,0 +1,69 @@
+﻿@model List<WebApplication5.Models.Category>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Просмотр базы данных</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .nav {
+            margin-bottom: 20px;
+        }
+
+            .nav a {
+                margin-right: 15px;
+                text-decoration: none;
+                color: blue;
+            }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Главная (Просмотр)</a>
+        <a href="/Home/Edit">Редактирование</a>
+    </div>
+
+    <h1>База данных категорий</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Категория</th>
+                <th>Подкатегория</th>
+                <th>Описание</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) 
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.SubcategoryName</td>
+                    <td>@item.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
